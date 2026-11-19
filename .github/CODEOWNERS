@@ -1,5 +1,5 @@
-# GitHub Actions files
-/.github/               @skriptfabrik/github-actions-maintainers
-
 # Devcontainer configuration
 /.devcontainer/         @skriptfabrik/devcontainer-maintainers
+
+# GitHub Actions files
+/.github/               @skriptfabrik/github-actions-maintainers

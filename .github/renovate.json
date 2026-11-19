@@ -1,0 +1,45 @@
+{
+    "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+    "extends": [
+        "config:recommended",
+        ":disableRateLimiting",
+        ":gitSignOff",
+        ":semanticCommits",
+        ":semanticPrefixChore",
+        ":semanticCommitScopeDisabled"
+    ],
+    "labels": [
+        "dependencies"
+    ],
+    "timezone": "Europe/Berlin",
+    "enabledManagers": [
+        "devcontainer",
+        "github-actions"
+    ],
+    "packageRules": [
+        {
+            "description": "Devcontainer updates are applied on Sundays",
+            "matchManagers": [
+                "devcontainer"
+            ],
+            "addLabels": [
+                "devcontainer"
+            ],
+            "schedule": [
+                "* * * * 0"
+            ]
+        },
+        {
+            "description": "GitHub Actions are updated on Sundays",
+            "matchManagers": [
+                "github-actions"
+            ],
+            "addLabels": [
+                "github_actions"
+            ],
+            "schedule": [
+                "* * * * 0"
+            ]
+        }
+    ]
+}
