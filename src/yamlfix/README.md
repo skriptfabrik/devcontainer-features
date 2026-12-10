@@ -1,5 +1,5 @@
 
-# yamlfix (via pipx) (yamlfix)
+# yamlfix (yamlfix)
 
 yamlfix is a simple opinionated yaml formatter that keeps your comments.
 
