@@ -27,8 +27,14 @@ apt-get -y clean
 rm -rf /var/lib/apt/lists/*
 
 # Fetch latest version if needed
+# Resolve it via the release page redirect instead of the GitHub API to avoid its rate limit
 if [ "${CLI_VERSION}" = "latest" ]; then
-    CLI_VERSION=$(curl -s https://api.github.com/repos/hetznercloud/cli/releases/latest | jq -r '.tag_name' | awk '{print substr($1, 2)}')
+    LATEST_URL=$(curl -fsSLI -o /dev/null -w '%{url_effective}' https://github.com/hetznercloud/cli/releases/latest)
+    CLI_VERSION="${LATEST_URL##*/tag/v}"
+    if [ -z "${CLI_VERSION}" ] || [ "${CLI_VERSION}" = "${LATEST_URL}" ]; then
+        echo "Could not determine latest version from ${LATEST_URL}"
+        exit 1
+    fi
 fi
 
 # Detect current machine architecture

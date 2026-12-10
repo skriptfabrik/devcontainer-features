@@ -1,6 +1,6 @@
 {
     "id": "mailpit",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "name": "An email and SMTP testing tool with API for developers",
     "documentationURL": "https://github.com/skriptfabrik/devcontainer-features/tree/main/src/mailpit",
     "description": "Installs Mailpit binary.",
