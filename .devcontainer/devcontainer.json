@@ -1,8 +1,10 @@
 {
     "name": "devcontainer-features",
-    "image": "mcr.microsoft.com/devcontainers/javascript-node:4-20-bookworm",
+    "image": "mcr.microsoft.com/devcontainers/javascript-node:5-26-bookworm",
+    "runArgs": ["--name", "devcontainer-features-${devcontainerId}"],
     "features": {
         "ghcr.io/devcontainers/features/docker-in-docker:4": {
+            "moby": false,
             // renovate: datasource=github-tags depName=docker/cli
             "version": "29.10.1"
         }
@@ -10,8 +12,11 @@
     "customizations": {
         "vscode": {
             "extensions": [
+                "anthropic.claude-code",
                 "editorconfig.editorconfig",
+                "github.copilot",
                 "github.vscode-github-actions",
+                "github.vscode-pull-request-github",
                 "mads-hartmann.bash-ide-vscode"
             ],
             "settings": {
@@ -25,6 +30,16 @@
                 ]
             }
         }
+    },
+    "mounts": [
+        {
+            "source": "vscode-claude",
+            "target": "/home/node/.claude",
+            "type": "volume"
+        }
+    ],
+    "containerEnv": {
+        "CLAUDE_CONFIG_DIR": "/home/node/.claude"
     },
     "remoteUser": "node",
     "updateContentCommand": "npm install -g @devcontainers/cli"
