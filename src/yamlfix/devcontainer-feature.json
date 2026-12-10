@@ -1,7 +1,7 @@
 {
     "id": "yamlfix",
-    "version": "1.0.0",
-    "name": "yamlfix (via pipx)",
+    "version": "1.0.1",
+    "name": "yamlfix",
     "documentationURL": "https://github.com/skriptfabrik/devcontainer-features/tree/main/src/yamlfix",
     "description": "yamlfix is a simple opinionated yaml formatter that keeps your comments.",
     "options": {
@@ -15,7 +15,6 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/pipx-package",
         "ghcr.io/devcontainers/features/python"
     ]
 }
