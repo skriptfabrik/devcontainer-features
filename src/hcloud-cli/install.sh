@@ -49,7 +49,12 @@ DOWNLOAD_URL="https://github.com/hetznercloud/cli/releases/download/v${CLI_VERSI
 
 # Download and install hcloud
 echo "Downloading hcloud from ${DOWNLOAD_URL}"
-curl -fsSL --retry 3 "${DOWNLOAD_URL}" | tar -xz -C /usr/local/bin hcloud
+# Download to a temporary file first so curl errors are not masked by the pipe
+# and retries cannot append partial data to the archive
+DOWNLOAD_FILE=$(mktemp)
+curl -fsSL --retry 3 -o "${DOWNLOAD_FILE}" "${DOWNLOAD_URL}"
+tar -xzf "${DOWNLOAD_FILE}" -C /usr/local/bin hcloud
+rm -f "${DOWNLOAD_FILE}"
 
 # Install bash completion
 hcloud completion bash > /etc/bash_completion.d/hcloud

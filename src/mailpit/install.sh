@@ -44,7 +44,12 @@ DOWNLOAD_URL="https://github.com/axllent/mailpit/releases/download/v${CLI_VERSIO
 
 # Download and install Mailpit
 echo "Downloading Mailpit from ${DOWNLOAD_URL}"
-curl -fsSL --retry 3 "${DOWNLOAD_URL}" | tar -xz -C /usr/local/bin mailpit
+# Download to a temporary file first so curl errors are not masked by the pipe
+# and retries cannot append partial data to the archive
+DOWNLOAD_FILE=$(mktemp)
+curl -fsSL --retry 3 -o "${DOWNLOAD_FILE}" "${DOWNLOAD_URL}"
+tar -xzf "${DOWNLOAD_FILE}" -C /usr/local/bin mailpit
+rm -f "${DOWNLOAD_FILE}"
 
 # Create entrypoint script
 cat << 'EOF' > /usr/local/share/mailpit-init.sh
