@@ -28,7 +28,14 @@ rm -rf /var/lib/apt/lists/*
 
 # Fetch latest version if needed
 if [ "${CLI_VERSION}" = "latest" ]; then
-    CLI_VERSION=$(curl -fsSL --retry 3 https://gitlab.com/api/v4/projects/34675721/releases | jq -r '.[0].tag_name' | awk '{print substr($1, 2)}')
+    # Fetch the releases separately so curl errors are not masked by the pipe
+    RELEASES=$(curl -fsSL --retry 3 https://gitlab.com/api/v4/projects/34675721/releases)
+    TAG_NAME=$(printf '%s' "${RELEASES}" | jq -r '.[0].tag_name')
+    CLI_VERSION="${TAG_NAME#v}"
+    if [ -z "${CLI_VERSION}" ] || [ "${CLI_VERSION}" = "null" ]; then
+        echo "Could not determine latest version from GitLab releases"
+        exit 1
+    fi
 fi
 
 # Detect current machine architecture
