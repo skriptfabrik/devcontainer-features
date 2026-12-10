@@ -29,7 +29,7 @@ rm -rf /var/lib/apt/lists/*
 # Fetch latest version if needed
 # Resolve it via the release page redirect instead of the GitHub API to avoid its rate limit
 if [ "${CLI_VERSION}" = "latest" ]; then
-    LATEST_URL=$(curl -fsSLI -o /dev/null -w '%{url_effective}' https://github.com/infisical/cli/releases/latest)
+    LATEST_URL=$(curl -fsSLI --retry 3 -o /dev/null -w '%{url_effective}' https://github.com/infisical/cli/releases/latest)
     CLI_VERSION="${LATEST_URL##*/tag/v}"
     if [ -z "${CLI_VERSION}" ] || [ "${CLI_VERSION}" = "${LATEST_URL}" ]; then
         echo "Could not determine latest version from ${LATEST_URL}"
@@ -50,6 +50,6 @@ DOWNLOAD_URL="https://github.com/Infisical/cli/releases/download/v${CLI_VERSION}
 
 # Download and install infisical-cli
 echo "Downloading infisical-cli from ${DOWNLOAD_URL}"
-curl -sSLO "${DOWNLOAD_URL}"
+curl -fsSLO --retry 3 "${DOWNLOAD_URL}"
 dpkg -i "${DEB_PACKAGE}"
 rm -f "${DEB_PACKAGE}"

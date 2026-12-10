@@ -24,7 +24,7 @@ rm -rf /var/lib/apt/lists/*
 # Fetch latest version if needed
 # Resolve it via the release page redirect instead of the GitHub API to avoid its rate limit
 if [ "${CLI_VERSION}" = "latest" ]; then
-    LATEST_URL=$(curl -fsSLI -o /dev/null -w '%{url_effective}' https://github.com/axllent/mailpit/releases/latest)
+    LATEST_URL=$(curl -fsSLI --retry 3 -o /dev/null -w '%{url_effective}' https://github.com/axllent/mailpit/releases/latest)
     CLI_VERSION="${LATEST_URL##*/tag/v}"
     if [ -z "${CLI_VERSION}" ] || [ "${CLI_VERSION}" = "${LATEST_URL}" ]; then
         echo "Could not determine latest version from ${LATEST_URL}"
@@ -44,7 +44,7 @@ DOWNLOAD_URL="https://github.com/axllent/mailpit/releases/download/v${CLI_VERSIO
 
 # Download and install Mailpit
 echo "Downloading Mailpit from ${DOWNLOAD_URL}"
-curl -sSL "${DOWNLOAD_URL}" | tar -xz -C /usr/local/bin mailpit
+curl -fsSL --retry 3 "${DOWNLOAD_URL}" | tar -xz -C /usr/local/bin mailpit
 
 # Create entrypoint script
 cat << 'EOF' > /usr/local/share/mailpit-init.sh
