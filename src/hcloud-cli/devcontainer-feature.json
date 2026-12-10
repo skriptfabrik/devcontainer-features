@@ -1,6 +1,6 @@
 {
     "id": "hcloud-cli",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "name": "Hetzner Cloud CLI",
     "documentationURL": "https://github.com/skriptfabrik/devcontainer-features/tree/main/src/hcloud-cli",
     "description": "Installs Hetzner Cloud CLI (hcloud).",
