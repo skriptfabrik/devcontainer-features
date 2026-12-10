@@ -28,7 +28,7 @@ rm -rf /var/lib/apt/lists/*
 
 # Fetch latest version if needed
 if [ "${CLI_VERSION}" = "latest" ]; then
-    CLI_VERSION=$(curl -s curl -s https://gitlab.com/api/v4/projects/34675721/releases | jq -r '.[0].tag_name' | awk '{print substr($1, 2)}')
+    CLI_VERSION=$(curl -fsSL --retry 3 https://gitlab.com/api/v4/projects/34675721/releases | jq -r '.[0].tag_name' | awk '{print substr($1, 2)}')
 fi
 
 # Detect current machine architecture
@@ -44,7 +44,7 @@ DOWNLOAD_URL="https://gitlab.com/gitlab-org/cli/-/releases/v${CLI_VERSION}/downl
 
 # Download and install gitlab-cli
 echo "Downloading gitlab-cli from ${DOWNLOAD_URL}"
-curl -sSLO "${DOWNLOAD_URL}"
+curl -fsSLO --retry 3 "${DOWNLOAD_URL}"
 dpkg -i "${DEB_PACKAGE}"
 rm -f "${DEB_PACKAGE}"
 

@@ -24,7 +24,7 @@ rm -rf /var/lib/apt/lists/*
 # Fetch latest version if needed
 # Resolve it via the release page redirect instead of the GitHub API to avoid its rate limit
 if [ "${CLI_VERSION}" = "latest" ]; then
-    LATEST_URL=$(curl -fsSLI -o /dev/null -w '%{url_effective}' https://github.com/plumber-cd/terraform-backend-git/releases/latest)
+    LATEST_URL=$(curl -fsSLI --retry 3 -o /dev/null -w '%{url_effective}' https://github.com/plumber-cd/terraform-backend-git/releases/latest)
     CLI_VERSION="${LATEST_URL##*/tag/v}"
     if [ -z "${CLI_VERSION}" ] || [ "${CLI_VERSION}" = "${LATEST_URL}" ]; then
         echo "Could not determine latest version from ${LATEST_URL}"
@@ -44,7 +44,7 @@ DOWNLOAD_URL="https://github.com/plumber-cd/terraform-backend-git/releases/downl
 
 # Download and install terraform-backend-git
 echo "Downloading terraform-backend-git from ${DOWNLOAD_URL}"
-curl -sSLo /usr/local/bin/terraform-backend-git "${DOWNLOAD_URL}"
+curl -fsSL --retry 3 -o /usr/local/bin/terraform-backend-git "${DOWNLOAD_URL}"
 chmod +x /usr/local/bin/terraform-backend-git
 
 # Create start script

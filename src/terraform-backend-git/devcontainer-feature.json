@@ -1,6 +1,6 @@
 {
     "id": "terraform-backend-git",
-    "version": "1.1.2",
+    "version": "1.1.3",
     "name": "Terraform State management using Git",
     "documentationURL": "https://github.com/skriptfabrik/devcontainer-features/tree/main/src/terraform-backend-git",
     "description": "Installs terraform-backend-git binary.",
